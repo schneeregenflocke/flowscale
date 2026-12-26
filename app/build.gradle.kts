@@ -57,6 +57,11 @@ android {
         buildConfig = true
     }
 
+    packaging {
+        // Google ships it stripped, and stripping would need the NDK.
+        jniLibs.keepDebugSymbols += "**/libandroidx.graphics.path.so"
+    }
+
     room {
         schemaDirectory("$projectDir/schemas")
     }
@@ -73,12 +78,6 @@ aboutLibraries {
 
 licensee {
     allow("Apache-2.0")
-    allow("MIT")
-    allow("BSD-2-Clause")
-    allow("BSD-3-Clause")
-    allow("ISC")
-    allow("CC0-1.0")
-    allow("EPL-2.0")
 }
 
 spdxSbom {
@@ -90,6 +89,7 @@ spdxSbom {
                 name.set("flowscale")
                 namespace.set("https://github.com/schneeregenflocke/flowscale/spdx/$versionMajorInt.$versionMinorInt.$versionPatchInt")
                 creator.set("Person: Marco Peyer")
+                packageSupplier.set("Person: Marco Peyer")
             }
         }
     }

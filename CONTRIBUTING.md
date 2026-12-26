@@ -60,4 +60,4 @@ The active hooks are pinned in [.pre-commit-config.yaml](.pre-commit-config.yaml
 - Unit tests (`:app:testDebugUnitTest`) — on a test failure
 - The debug APK (`:app:assembleDebug`) — on a compile or packaging error
 
-The permitted SPDX identifiers stand in the `licensee { }` block in [app/build.gradle.kts](app/build.gradle.kts): `Apache-2.0`, `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `CC0-1.0`, `EPL-2.0`.
+The `licensee { }` block in [app/build.gradle.kts](app/build.gradle.kts) names only licences that a dependency carries, because licensee warns about every other one. `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `CC0-1.0` and `EPL-2.0` are approved as well: add one together with the first dependency that needs it.
