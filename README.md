@@ -40,17 +40,17 @@ Flowscale stands under the [MIT licence](LICENSE) — copyright © 2026 Marco Pe
 
 #### Prerequisites
 
-- JDK 17 to 21 — JDK 26 (the Arch default) is unsupported
-- Android SDK platform 36, build tools matching the SDK
-- The Gradle wrapper — shipped along, `./gradlew`
+No step depends on the distribution:
 
-Android Gradle Plugin 9.1 is released for JDK 17 to 21. Set `JAVA_HOME` accordingly:
+- Git and any Java from version 8 on, to start `./gradlew`. Gradle downloads the JDK it builds with by itself, as [gradle/gradle-daemon-jvm.properties](gradle/gradle-daemon-jvm.properties) asks for; `JAVA_HOME` needs no setting.
+- The [Android CLI](https://developer.android.com/tools/agents/android-cli), which replaces the deprecated `sdkmanager`. One call creates the SDK, accepts its licence and brings `adb`:
 
 ```sh
-export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+android --no-metrics sdk install platform-tools
+export ANDROID_HOME="$HOME/Android/Sdk"   # the path `android info` prints; keep it in the shell profile
 ```
 
-The Android SDK gets configured through `ANDROID_HOME` (`~/Android/Sdk` for instance) and per host in `local.properties` (`sdk.dir=…`, gitignored).
+Gradle downloads the platform and the build tools on the first build, about 2.5 GB with its own cache. Android Studio is not needed.
 
 #### Building the debug APK
 

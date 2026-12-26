@@ -7,11 +7,10 @@ An Android app (APK): a continuous, visual numeric rating scale (NRS) as a patie
 ### Stack
 
 - Native Android (Kotlin, Jetpack Compose)
-- AGP 9.1 with built-in Kotlin (no separate `kotlin-android` plugin)
+- AGP with built-in Kotlin (no separate `kotlin-android` plugin)
 - The Compose compiler plugin (`kotlin-compose`) gets applied separately
 - `FlowscaleApplication` holds the Room database as a singleton; ViewModels reach it through `getApplication<FlowscaleApplication>().database`
 - An iOS port should stay possible in the long run (KMP as an option)
-- Min SDK 26, target and compile SDK 36
 
 ## Decisions
 
@@ -22,35 +21,9 @@ An Android app (APK): a continuous, visual numeric rating scale (NRS) as a patie
 
 ### Build
 
-#### Prerequisites (Arch Linux)
+#### Prerequisites
 
-`pacman` installs every build dependency:
-
-```sh
-sudo pacman -S jdk21-openjdk android-tools
-```
-
-- `jdk21-openjdk` — JDK 21, Gradle compiles with it
-- `android-tools` — `adb` and `fastboot` for the deploy onto a device
-
-The Android SDK (build tools, platforms) gets managed separately under `~/Android/Sdk` (commandline tools or Android Studio). The `kotlin` package from pacman is **not needed** — the Kotlin compiler sits embedded in the Gradle plugin.
-
-#### The JDK version
-
-AGP 9.x is released for JDK 17 to 21. JDK 26 (the Arch default) fails on the `jlink` and `JdkImageTransform` step. Hence either set `JAVA_HOME` explicitly, or `sudo archlinux-java set java-21-openjdk` for a system-wide default.
-
-- `ANDROID_HOME` — `~/Android/Sdk`: the path to the Android SDK (build tools, platforms, emulator). Gradle finds every SDK component through it.
-- `JAVA_HOME` — `/usr/lib/jvm/java-21-openjdk`: JDK 21. Set it permanently in `~/.zshenv`:
-
-```sh
-export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
-```
-
-`sdk.dir` gets set per host in `local.properties` (the file is gitignored):
-
-```properties
-sdk.dir=/home/<user>/Android/Sdk
-```
+The prerequisites stand in [README.md](README.md#prerequisites).
 
 #### Building and testing
 
@@ -66,7 +39,7 @@ sdk.dir=/home/<user>/Android/Sdk
 QT_QPA_PLATFORM=xcb $ANDROID_HOME/emulator/emulator -avd Flowscale -gpu auto &
 ```
 
-`QT_QPA_PLATFORM=xcb` is needed because the Android emulator brings no Wayland Qt plugin and must run over XWayland.
+On a Wayland desktop `QT_QPA_PLATFORM=xcb` is needed because the Android emulator brings no Wayland Qt plugin and must run over XWayland.
 
 Wait until it has booted, then install and start the app:
 
@@ -105,25 +78,11 @@ sqlite3 /tmp/flowscale.db "SELECT * FROM intensity_records ORDER BY recordedAt A
 
 `adb install` keeps the app data (same signing key). Data goes only on `adb uninstall`, an incompatible signature or an explicit "clear data".
 
-#### Screenshots from the CLI (Hyprland plus grim)
+#### Screenshots from the CLI
 
-Prerequisites: `grim` and `hyprctl` (the Hyprland compositor).
-
-Find the emulator window (JSON output, class `Emulator`):
+From the emulator or a device alike; `screenshots/` is gitignored:
 
 ```sh
-hyprctl -j clients | python3 -c "
-import json, sys
-for c in json.load(sys.stdin):
-    if c.get('class') == 'Emulator' and not c.get('floating'):
-        print(f\"at={c['at']}  size={c['size']}  title={c['title']}\")
-"
+mkdir -p screenshots
+adb exec-out screencap -p > screenshots/flowscale.png
 ```
-
-Capture that region (`x,y WxH`), and put the file under `screenshots/` — that directory is exempted in `.gitignore`, so `*.png` elsewhere in the project stays usable:
-
-```sh
-grim -g '3,38 794x859' screenshots/emulator-screenshot.png
-```
-
-Further `grim` modes: `grim screenshot.png` for the whole output, `grim -o DP-1 screenshot.png` for one monitor.
