@@ -1,0 +1,17 @@
+{
+  "uniqueId": "org.threeten:threetenbp",
+  "name": "ThreeTenBP (in Kotlin Stdlib)",
+  "description": "kotlin.time in the Kotlin standard library derives from it",
+  "website": "https://www.threeten.org/threetenbp/",
+  "developers": [
+    {
+      "name": "Stephen Colebourne"
+    },
+    {
+      "name": "Michael Nascimento Santos"
+    }
+  ],
+  "licenses": [
+    "threetenbp"
+  ]
+}

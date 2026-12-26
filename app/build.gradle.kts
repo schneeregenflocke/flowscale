@@ -63,6 +63,9 @@ android {
 }
 
 aboutLibraries {
+    collect {
+        configPath = file("aboutlibraries")
+    }
     export {
         prettyPrint = true
     }

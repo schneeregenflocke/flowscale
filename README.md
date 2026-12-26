@@ -24,7 +24,7 @@ An Android app (APK): a continuous, visual numeric rating scale (NRS) as a patie
 
 #### Dependency licences
 
-The [AboutLibraries](https://github.com/mikepenz/AboutLibraries) plugin generates the full list of every bundled third-party licence, and the app shows it under the info button (bottom right) → **Open-Source-Lizenzen**. Export the definitions by hand:
+The [AboutLibraries](https://github.com/mikepenz/AboutLibraries) plugin generates the full list of every bundled third-party licence, and the app shows it under the info button (bottom right) → **Open-Source-Lizenzen**. It reads one licence per dependency, so code that a dependency took over under another licence needs an entry by hand in `app/aboutlibraries/`: ThreeTenBP inside the Kotlin standard library ([list by JetBrains](https://github.com/JetBrains/kotlin/blob/master/license/README.md)). Such a licence carries no `url`, because with one the app opens the browser instead of showing the text. Export the definitions by hand:
 
 ```sh
 ./gradlew :app:exportLibraryDefinitions
