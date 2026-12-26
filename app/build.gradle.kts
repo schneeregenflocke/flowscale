@@ -22,12 +22,16 @@ val versionPatchInt: Int = runCatching {
 
 android {
     namespace = "com.flowscale.app"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.flowscale.app"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = versionMajorInt * 10000 + versionMinorInt * 100 + versionPatchInt
         versionName = "$versionMajorInt.$versionMinorInt.$versionPatchInt"
     }
